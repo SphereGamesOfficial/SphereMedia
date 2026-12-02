@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Sphere Media</title>
+  <style>
+    :root{--bg:#070c17;--panel:#101a2d;--panel2:#0c1526;--blue:#4b91ff;--blue2:#2368e8;--muted:#91a2bd;--white:#f4f7ff;--line:#1d2d48;--glow:#327cff55}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}
+    body{margin:0;background:radial-gradient(ellipse at 50% -24%,#2869d52c,transparent 48%),var(--bg);color:var(--white);font-family:Inter, sans-serif;}
+    button,input{font:inherit}header{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(5vw,22px);border-bottom:1px solid #ffffff10;background:#080e1cf2;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+    .brand{display:flex;align-items:center;gap:11px;white-space:nowrap}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#65a8ff,#1754c9);box-shadow:0 8px 24px #2468e966;font:800 23px Outfit;color:white}.brandname{font:700 23px Outfit;letter-spacing:-.7px}.brandname span{color:#76adff}
+    nav{display:flex;gap:22px;align-items:center;overflow:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{color:#aebdd3;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;transition:.2s}nav a:hover,nav a:first-child{color:white}
+    .search{border:1px solid #263a5a;background:#101b2e;color:#aebdd3;padding:10px 14px;border-radius:12px;font-size:13px;white-space:nowrap}
+    main{max-width:1360px;margin:auto;padding:34px 5vw 76px}.welcome{min-height:330px;position:relative;overflow:hidden;border:1px solid #31517d;border-radius:28px;padding:48px 52px;display:flex;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 82% 45%,#286fd34a,transparent 34%),linear-gradient(115deg,#142440,#0b1425 68%);box-shadow:0 24px 80px #0003}
+    .welcome:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:5%;top:50%;transform:translateY(-50%);background:radial-gradient(circle at 32% 25%,#c9e4ff 0,#68aaff 12%,#286de0 38%,#123b91 68%,#091b48 100%);box-shadow:inset -25px -30px 50px #020c2d99,0 0 90px #398aff55;opacity:.88}
+    .eyebrow{color:#8fc0ff;text-transform:uppercase;letter-spacing:2.5px;font-size:11px;font-weight:800}.welcome h1{font:700 clamp(38px,5.2vw,64px)/1.05 Outfit,sans-serif;margin:15px 0 13px;letter-spacing:-1.8px;max-width:650px;position:relative;z-index:1}.welcome p{color:#b5c4da;max-width:570px;line-height:1.75;margin:0;font-size:14px;position:relative;z-index:1}.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:#dceaff;font-size:12px;font-weight:700;position:relative;z-index:1}.hero-tag i{width:7px;height:7px;border-radius:50%;background:#68a8ff;box-shadow:0 0 12px #68a8ff}
+    .section{margin-top:42px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.section-head h2{font:650 25px Outfit,sans-serif;margin:0;letter-spacing:-.4px}.hint{color:var(--muted);font-size:12px}
+    .premade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin-top:19px}.series-label{grid-column:1/-1;color:#91c3ff;font:650 16px Outfit,sans-serif;letter-spacing:.2px;padding:13px 2px 0}
+    .premade-card{text-align:left;display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid #243956;border-radius:16px;background:linear-gradient(145deg,#14243b,#0c1525);color:var(--white);cursor:pointer;font:inherit;transition:transform .22s,border-color .22s,box-shadow .22s}.premade-card:hover,.premade-card:focus-visible{border-color:#579aff;transform:translateY(-4px);box-shadow:0 14px 35px #0005,0 0 0 1px #579aff22;outline:none}.premade-art{aspect-ratio:16/9;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 70% 25%,#326cb5,#152847 56%,#0c1729);color:#c5e0ff;font-size:28px;box-shadow:inset 0 0 28px #07152b66}.premade-card strong{font:650 14px Outfit,sans-serif}.premade-card span:last-child{color:var(--muted);font-size:11px}
+    .player-panel{margin-top:19px;border:1px solid #263d60;background:linear-gradient(145deg,#111f34,#0b1424);border-radius:20px;padding:19px;box-shadow:0 18px 50px #0002}.player-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.link-entry{display:flex;flex:1;min-width:240px;gap:9px}.link-entry input{flex:1;min-width:0;background:#080f1d;border:1px solid #2b4162;color:white;padding:13px 14px;border-radius:12px;outline:none;font-size:13px}.link-entry input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4b91ff20}#openMedia{border:0;background:linear-gradient(135deg,#559cff,#2465df);color:white;padding:12px 19px;border-radius:12px;font-size:13px;font-weight:750;cursor:pointer;box-shadow:0 7px 20px #2468e944}.player-stage{width:100%;aspect-ratio:16/9;max-height:70vh;background:#03060b;border-radius:13px;overflow:hidden;display:grid;place-items:center}.player-stage video,.player-stage audio{width:100%;height:100%}.player-stage video{object-fit:contain;background:#03060b}.player-stage iframe{width:100%;height:100%;border:0;background:#03060b}.stage-placeholder{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:20px;color:#d8e6fa}.stage-placeholder span{color:var(--muted);font-size:12px}.stage-play{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#24599a,#102b52);color:#9bcaff;font-size:21px;padding-left:4px;box-shadow:0 0 35px #317eff33}.player-status{color:var(--muted);font-size:12px;margin-top:12px;overflow-wrap:anywhere}
+    .recommend{margin-top:44px;padding:24px 27px;border-radius:20px;background:linear-gradient(110deg,#132541,#0d1729);border:1px solid #2a4264;display:flex;align-items:center;gap:18px;box-shadow:0 14px 40px #0002}.sphere-mascot{width:68px;height:68px;flex:0 0 68px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 24%,#d5edff 0,#80bcff 14%,#397ff0 42%,#1548ae 72%,#0b2366 100%);box-shadow:inset -8px -10px 18px #07194f99,0 0 30px #3d8cff55}.sphere-mascot:before{content:"••";position:absolute;left:22px;top:21px;color:#071c49;font-size:18px;letter-spacing:6px;font-weight:900}.sphere-mascot:after{content:"";position:absolute;left:25px;top:39px;width:18px;height:8px;border-bottom:3px solid #071c49;border-radius:0 0 15px 15px}.recommend strong{font:700 19px Outfit,sans-serif}.recommend p{color:var(--muted);font-size:13px;margin:5px 0 0;line-height:1.6}.recommend-copy{min-width:0}footer{border-top:1px solid #1a293d;color:#74849b;text-align:center;padding:27px;font-size:11px;letter-spacing:1.3px}
+    @media(max-width:900px){header{height:auto;min-height:72px;flex-wrap:wrap;padding-top:13px;padding-bottom:12px;gap:12px}nav{order:3;width:100%;gap:18px;padding:4px 0}.search{margin-left:auto}.welcome{padding:34px;min-height:290px}.welcome:after{right:-90px;opacity:.42}.welcome h1,.welcome p{max-width:78%}}
+    @media(max-width:600px){main{padding:22px 17px 52px}.brandname{font-size:21px}.welcome{padding:28px 23px;min-height:300px;border-radius:22px}.welcome:after{width:250px;height:250px;right:-120px;top:70%;opacity:.34}.welcome h1{font-size:39px;max-width:100%}.welcome p{max-width:100%;font-size:13px}.section{margin-top:34px}.section-head h2{font-size:22px}.hint{font-size:10px}.premade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.premade-card{padding:8px}.premade-card strong{font-size:12px}.player-controls,.link-entry{width:100%}.link-entry{min-width:0;flex-direction:column}.link-entry input,#openMedia{width:100%}.recommend{align-items:flex-start;padding:19px}.sphere-mascot{width:58px;height:58px;flex-basis:58px}.sphere-mascot:before{left:18px;top:17px}.sphere-mascot:after{left:21px;top:35px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">S</div><div class="brandname">Sphere<span>Media</span></div></div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">TV Shows</a><a href="#music">Music</a><a href="#videos">Videos</a><a href="#premade">Premade Videos</a><a href="#player">Player</a>
+    </nav>
+    <div class="search">⌕ &nbsp; Search</div>
+  </header>
+  <main id="home">
+    <section class="welcome">
+      <div class="eyebrow">Your entertainment space</div>
+      <h1>Welcome to Sphere Media.</h1>
+      <p>Your place for movies, shows, music, and videos. Find something great to watch, press play, and make yourself at home.</p><div class="hero-tag"><i></i> A little world of entertainment, made by Sphere</div>
+    </section>
+    <section class="section" id="movies">
+      <div class="section-head"><h2>Movies</h2><span class="hint">Your movie collection</span></div></section>
+    <section class="section" id="shows">
+      <div class="section-head"><h2>TV Shows</h2><span class="hint">Series and episodes</span></div></section>
+    <section class="section" id="music">
+      <div class="section-head"><h2>Music</h2><span class="hint">Albums, tracks, and playlists</span></div></section>
+    <section class="section" id="videos">
+      <div class="section-head"><h2>Videos</h2><span class="hint">Your video library</span></div></section>
+    <section class="section" id="premade">
+      <div class="section-head"><h2>Premade Videos</h2><span class="hint">Select a title to play</span></div>
+      <div class="premade-grid">
+        <button class="premade-card" data-title="Squid Game — Episode 1" data-url="https://drive.google.com/file/d/19kXWNYk8OHbN5EUyJu3pYWf66PYBGXX6/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 1</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 2" data-url="https://drive.google.com/file/d/1MI0FRopP0t7zc1sk58hx1bQ-vmUjpzeN/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 2</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 3" data-url="https://drive.google.com/file/d/1Rh5_-mGLBaRdBNf7Kt_yKi5v67czrXC8/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 3</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 4" data-url="https://drive.google.com/file/d/15oaBrk36oocGa-oVYMfWGX3aktiZgIn0/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 4</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 5" data-url="https://drive.google.com/file/d/1ciyq_-bjuJWWj4FTosKlFQYbo6kZV-NJ/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 5</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 6" data-url="https://drive.google.com/file/d/1YA64K4m4pxR0dAv2hvhqlKZyzCOIVpsa/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 6</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 7" data-url="https://drive.google.com/file/d/1QDR9DdbuvGpBhTa65BIIx_90MUgXbAj4/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 7</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 8" data-url="https://drive.google.com/file/d/19oa4wV8tz3AlbxekmsjUv7jYNe4eYvEu/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 8</span></button>
+        <button class="premade-card" data-title="Squid Game — Episode 9" data-url="https://drive.google.com/file/d/1YA64K4m4pxR0dAv2hvhqlKZyzCOIVpsa/view?usp=drivesdk"><span class="premade-art">▶</span><strong>Squid Game</strong><span>Episode 9</span></button>
+        <div class="series-label">The Amazing Digital Circus</div>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 1: PILOT" data-url="https://www.youtube.com/watch?v=HwAPLk_sQ3w"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 1 · PILOT · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 2: Candy Carrier Chaos!" data-url="https://www.youtube.com/watch?v=4ofJpOEXrZs"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 2 · Candy Carrier Chaos! · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 3: The Mystery of Mildenhall Manor" data-url="https://www.youtube.com/watch?v=bKjfw77cxeQ"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 3 · The Mystery of Mildenhall Manor · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 4: Fast Food Masquerade" data-url="https://www.youtube.com/watch?v=Q9KWcWKo2T8"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 4 · Fast Food Masquerade · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 5: Untitled" data-url="https://www.youtube.com/watch?v=L4p2gN2CzsA"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 5 · Untitled · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 6: They All Get Guns" data-url="https://www.youtube.com/watch?v=mOvhHim78YA"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 6 · They All Get Guns · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 7: Beach Episode" data-url="https://www.youtube.com/watch?v=oaOG1xOk7XY"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 7 · Beach Episode · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 8: hjsakldfhl" data-url="https://www.youtube.com/watch?v=DMNlzf8PiEM"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 8 · hjsakldfhl · YouTube</span></button>
+        <button class="premade-card" data-title="The Amazing Digital Circus — Episode 9: Remember" data-url="https://www.youtube.com/watch?v=PVy-bcTsO8A"><span class="premade-art">▶</span><strong>The Amazing Digital Circus</strong><span>Episode 9 · Remember · YouTube</span></button>
+        <div class="series-label">Murder Drones</div>
+        <button class="premade-card" data-title="Murder Drones — Episode 1: PILOT" data-url="https://www.youtube.com/watch?v=mImFz8mkaHo"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 1 · PILOT · YouTube</span></button>
+        <button class="premade-card" data-title="Murder Drones — Episode 2: Heartbeat" data-url="https://www.youtube.com/watch?v=7z8DO1KhPFo"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 2 · Heartbeat · YouTube</span></button>
+        <button class="premade-card" data-title="Murder Drones — Episode 3: The Promening" data-url="https://www.youtube.com/watch?v=djsJqNAGMuY"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 3 · The Promening · YouTube</span></button>
+        <button class="premade-card" data-title="Murder Drones — Episode 4: Cabin Fever" data-url="https://www.youtube.com/watch?v=63bUBEIhpNk"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 4 · Cabin Fever · YouTube</span></button>
+        <button class="premade-card" data-title="Murder Drones — Episode 5: Home" data-url="https://www.youtube.com/watch?v=rk0HBqSqpgg"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 5 · Home · YouTube</span></button>
+        <button class="premade-card" data-title="Murder Drones — Episode 6: Dead End" data-url="https://www.youtube.com/watch?v=U7i6fi3z9Nk"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 6 · Dead End · YouTube</span></button>
+        <button class="premade-card" data-title="Murder Drones — Episode 7: Mass Destruction" data-url="https://www.youtube.com/watch?v=EOqw86OGIB0"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 7 · Mass Destruction · YouTube</span></button>
+        <button class="premade-card" data-title="Murder Drones — Episode 8: Absolute End" data-url="https://www.youtube.com/watch?v=caR9ouipm8o"><span class="premade-art">▶</span><strong>Murder Drones</strong><span>Episode 8 · Absolute End · YouTube</span></button>
+      </div>
+    </section>
+    <section class="section" id="player">
+      <div class="section-head"><h2>Player</h2><span class="hint">Play a supported media link</span></div>
+      <div class="player-panel">
+        <div class="player-controls">
+          <div class="link-entry">
+            <input id="mediaUrl" type="url" placeholder="Paste a direct media or Google Drive link">
+            <button id="openMedia" type="button">Open link</button>
+          </div>
+        </div>
+        <div id="playerStage" class="player-stage">
+          <div class="stage-placeholder"><div class="stage-play">▶</div><strong>Your player is ready</strong><span>Choose a premade video or paste a supported link above.</span></div>
+        </div>
+        <div id="playerStatus" class="player-status" aria-live="polite">Nothing playing</div>
+      </div>
+    </section>
+    <section class="recommend">
+      <div class="sphere-mascot" role="img" aria-label="Sphere mascot"></div>
+      <div class="recommend-copy"><strong>Hey, I’m Sphere!</strong><p>Your entertainment sidekick. I’ll help you discover what to watch next and bring your favorite videos together.</p></div>
+    </section>
+  </main>
+  <footer>SPHERE MEDIA &nbsp; • &nbsp; YOUR WORLD OF ENTERTAINMENT</footer>
+  <script>
+    const mediaUrl = document.getElementById('mediaUrl');
+    const openMedia = document.getElementById('openMedia');
+    const playerStage = document.getElementById('playerStage');
+    const playerStatus = document.getElementById('playerStatus');
+
+    function showMessage(message) {
+      playerStage.innerHTML = '<div class="stage-placeholder"><div class="stage-play">▶</div><strong>Unable to play this link</strong><span></span></div>';
+      playerStage.querySelector('.stage-placeholder span').textContent = message;
+      playerStatus.textContent = message;
+    }
+    function playUrl(url, label) {
+      const clean = url.trim();
+      if (!clean) { showMessage('Please paste a supported media link.'); return; }
+      let parsed;
+      try { parsed = new URL(clean); } catch { showMessage('That does not look like a valid URL.'); return; }
+      if (!['http:', 'https:'].includes(parsed.protocol)) { showMessage('Only http and https links are supported.'); return; }
+
+      // Convert YouTube watch/share links into the official embedded player.
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+      let youtubeId = '';
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+        if (parsed.pathname === '/watch') youtubeId = parsed.searchParams.get('v') || '';
+        else { const match = parsed.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/); if (match) youtubeId = match[1]; }
+      } else if (host === 'youtu.be') {
+        youtubeId = parsed.pathname.split('/').filter(Boolean)[0] || '';
+      }
+      if (youtubeId) {
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(youtubeId);
+        frame.title = 'YouTube video player';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        playerStage.replaceChildren(frame);
+        playerStatus.textContent = 'Opening YouTube embed. Playback depends on the video owner allowing embedding.';
+        return;
+      }
+
+      // Convert common Google Drive share links into the Drive preview player.
+      const driveFile = parsed.hostname.includes('drive.google.com') && parsed.pathname.match(/\/file\/d\/([^/]+)/);
+      if (driveFile) {
+        const frame = document.createElement('iframe');
+        frame.src = 'https://drive.google.com/file/d/' + encodeURIComponent(driveFile[1]) + '/preview';
+        frame.allow = 'autoplay; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        playerStage.replaceChildren(frame);
+        playerStatus.textContent = 'Opening Google Drive preview. Playback depends on the file sharing permissions.';
+        return;
+      }
+
+      const lowerPath = parsed.pathname.toLowerCase();
+      const isAudio = /\.(mp3|wav|m4a|aac|flac|ogg|oga)(\?|$)/.test(lowerPath);
+      const isVideo = /\.(mp4|webm|ogv|ogg|m4v|mov|m3u8)(\?|$)/.test(lowerPath);
+      if (isAudio || isVideo) {
+        const media = document.createElement(isAudio ? 'audio' : 'video');
+        media.src = clean;
+        media.controls = true;
+        media.autoplay = false;
+        if (isVideo) media.playsInline = true;
+        playerStage.replaceChildren(media);
+        media.addEventListener('error', () => showMessage('The link may not be a direct media file, may require permission, or may use an unsupported format.'));
+        playerStatus.textContent = 'Ready to play: ' + label;
+        return;
+      }
+
+      // Generic web pages cannot be reliably turned into media players.
+      const frame = document.createElement('iframe');
+      frame.src = clean;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      playerStage.replaceChildren(frame);
+      playerStatus.textContent = 'Trying to open this link in an embedded player. Some websites block embedding.';
+    }
+
+    document.querySelectorAll('.premade-card').forEach(card => {
+      card.addEventListener('click', () => {
+        mediaUrl.value = card.dataset.url;
+        document.getElementById('player').scrollIntoView({ behavior: 'smooth' });
+        playUrl(card.dataset.url, card.dataset.title);
+      });
+    });
+    openMedia.addEventListener('click', () => playUrl(mediaUrl.value, mediaUrl.value));
+    mediaUrl.addEventListener('keydown', event => { if (event.key === 'Enter') playUrl(mediaUrl.value, mediaUrl.value); });
+  </script>
+</body>
+</html>
